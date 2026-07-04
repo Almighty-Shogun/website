@@ -1,12 +1,12 @@
-import type { IconDefinition } from '@/utils'
+import type { IconDefinition } from '@/utils';
 
 export const kotlin: IconDefinition = {
-    iconName: "kotlin",
+    iconName: 'kotlin',
     icon: [
         24,
         24,
         [],
-        "",
-        "M2 2H22L12 12L22 22H2Z"
+        '',
+        'M2 2H22L12 12L22 22H2Z'
     ]
-}
+};

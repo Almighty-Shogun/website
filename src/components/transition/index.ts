@@ -1,1 +1,1 @@
-export { default as RouteTransition } from './RouteTransition.vue'
+export { default as RouteTransition } from './RouteTransition.vue';

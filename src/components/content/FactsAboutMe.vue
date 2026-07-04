@@ -1,7 +1,7 @@
 <template>
     <div :class="$style.profileFacts">
         <div v-for="fact in factsAboutMe" :key="fact.label" :class="$style.profileFact">
-            <Icon :name="fact.icon" :class="$style.profileFactIcon"/>
+            <Icon :class="$style.profileFactIcon" :name="fact.icon"/>
 
             <span>{{ fact.label }}</span>
             <strong>{{ fact.value }}</strong>

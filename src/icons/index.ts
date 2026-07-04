@@ -12,7 +12,7 @@ export {
     faPizzaSlice,
     faDatabase,
     faUser
-} from '@fortawesome/pro-regular-svg-icons'
+} from '@fortawesome/pro-regular-svg-icons';
 
 export {
     faCss3,
@@ -32,11 +32,11 @@ export {
     faVuejs,
     faXTwitter,
     faYoutube
-} from '@fortawesome/free-brands-svg-icons'
+} from '@fortawesome/free-brands-svg-icons';
 
 export {
     c,
     cpp,
     bun,
     kotlin
-} from './external'
+} from './external';

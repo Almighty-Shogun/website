@@ -4,6 +4,6 @@
     </footer>
 </template>
 
-<script setup lang="ts">
-import $style from '@/assets/scss/components/Footer.module.scss'
+<script lang="ts" setup>
+import $style from '@/assets/scss/components/Footer.module.scss';
 </script>

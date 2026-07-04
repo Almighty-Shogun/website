@@ -1,8 +1,8 @@
 <template>
     <div>
         <PageIntro
-            title="A self-taught developer with a practical builder mindset"
-            :description="profile.summary"/>
+            :description="profile.summary"
+            title="A self-taught developer with a practical builder mindset"/>
 
         <SplitLayout>
             <div :class="$style.aboutIntro">
@@ -72,7 +72,7 @@
 
 <script lang="ts" setup>
 import { profile } from '@/data/portfolio';
-import { FactsAboutMe, FavoriteGames, SkillsAndExperience, Socials } from '@/components/content';
 import { PageIntro, PageSection, SplitLayout } from '@/components/ui';
+import { FactsAboutMe, FavoriteGames, SkillsAndExperience, Socials } from '@/components/content';
 import $style from '@/assets/scss/views/AboutView.module.scss';
 </script>

@@ -7,8 +7,8 @@
         <div v-if="items.length" :class="$style.projectsGrid">
             <div v-for="project in items" :key="project.name" :class="$style.projectCard">
                 <img
-                    width="700" height="400"
-                    :alt="`${project.name} preview`" :class="$style.projectImage" :src="project.image"/>
+                    :alt="`${project.name} preview`" :class="$style.projectImage"
+                    :src="project.image" height="400" width="700"/>
 
                 <div :class="$style.projectBody">
                     <h3>{{ project.name }}</h3>

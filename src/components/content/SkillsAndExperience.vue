@@ -5,7 +5,7 @@
             :key="skill.label"
             :class="$style.skillItem"
             :style="{ '--skill-color': skill.color }">
-            <Icon :name="skill.icon" :class="$style.skillIcon"/>
+            <Icon :class="$style.skillIcon" :name="skill.icon"/>
             <span>{{ skill.label }}</span>
         </div>
     </div>

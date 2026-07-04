@@ -10,11 +10,11 @@
     </div>
 </template>
 
-<script setup lang="ts">
-import clsx from 'clsx'
-import $style from '@/assets/scss/components/PageSection.module.scss'
+<script lang="ts" setup>
+import clsx from 'clsx';
+import $style from '@/assets/scss/components/PageSection.module.scss';
 
 defineProps<Readonly<{
-    title?: string
-}>>()
+    title?: string;
+}>>();
 </script>

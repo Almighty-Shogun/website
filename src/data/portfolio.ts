@@ -95,14 +95,14 @@ export const projects: Projects = {
                 { icon: 'github', label: 'GitHub', href: 'https://github.com/Almighty-Shogun/discord-webhook' }
             ]
         }
-    ],
+    ]
 };
 
 export const profile: Profile = {
     shortName: 'Shogun',
     avatar: 'https://avatars.githubusercontent.com/u/96011415?v=4',
     summary: `A ${age}-year-old, 100% self-taught developer, gamer, and father who likes building practical tools, experimenting with languages, and turning personal projects into open-source software.`,
-    origin: 'I started programming around the age of 12 or 13, during the early days of Habbo Retros. I wanted to create my own retro, so I started changing files to see what would happen. When I realized I could change the website layout and behavior, I began experimenting more seriously. That curiosity eventually grew into becoming a self-taught developer proficient in several languages.',
+    origin: 'I started programming around the age of 12 or 13, during the early days of Habbo Retros. I wanted to create my own retro, so I started changing files to see what would happen. When I realized I could change the website layout and behavior, I began experimenting more seriously. That curiosity eventually grew into becoming a self-taught developer proficient in several languages.'
 };
 
 export const skills: Skill[] = [

@@ -19,7 +19,7 @@
                     View work
                 </Button>
 
-                <Button variant="secondary" to="/contact">
+                <Button to="/contact" variant="secondary">
                     <Icon name="envelope"/>
                     Contact
                 </Button>
@@ -27,15 +27,15 @@
         </div>
     </div>
 
-    <Projects title="Featured & Latest works" :items="projectItems.featured">
-        <Button variant="link" to="/work">
+    <Projects :items="projectItems.featured" title="Featured & Latest works">
+        <Button to="/work" variant="link">
             View all
             <Icon name="arrow-right"/>
         </Button>
     </Projects>
 </template>
 
-<script setup lang="ts">
+<script lang="ts" setup>
 import { Button, Icon } from '@/components/ui';
 import { Projects } from '@/components/content';
 import { projects as projectItems, profile } from '@/data/portfolio';

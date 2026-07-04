@@ -2,7 +2,7 @@
     <header :class="clsx($style.navigation, isScrolled && $style.navigationScrolled)">
         <div :class="$style.navigationContent">
             <RouterLink :class="$style.navigationBrand" aria-label="Almighty Shogun home" to="/">
-                <img :class="$style.navigationLogo" src="https://cdn.shogun.ms/assets/branding/app-icon-512.svg" alt="Shogun App Icon"/>
+                <img :class="$style.navigationLogo" alt="Shogun App Icon" src="https://cdn.shogun.ms/assets/branding/app-icon-512.svg"/>
                 <span :class="$style.navigationBrandText">
                     <span>Almighty</span>
                     <span>Shogun</span>

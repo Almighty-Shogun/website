@@ -1,9 +1,9 @@
 <template>
     <div>
         <PageIntro
-            title="Let’s talk"
             description="Open to programming conversations, collaboration ideas, open-source work,
-            and selected commissions for websites, tooling, automation, or developer utilities."/>
+            and selected commissions for websites, tooling, automation, or developer utilities."
+            title="Let’s talk"/>
 
         <div :class="$style.contactDetails">
             <p>

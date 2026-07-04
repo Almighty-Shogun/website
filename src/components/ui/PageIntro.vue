@@ -5,11 +5,11 @@
     </div>
 </template>
 
-<script setup lang="ts">
-import $style from '@/assets/scss/components/PageIntro.module.scss'
+<script lang="ts" setup>
+import $style from '@/assets/scss/components/PageIntro.module.scss';
 
 defineProps<Readonly<{
-    title: string
-    description: string
-}>>()
+    title: string;
+    description: string;
+}>>();
 </script>

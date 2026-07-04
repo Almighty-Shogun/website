@@ -1,10 +1,11 @@
 <template>
-    <svg :viewBox="`0 0 ${definition?.width} ${definition?.height}`"
+    <svg
         :class="$style.icon"
         :style="{
             fontSize: size && `${size}px`,
             scale: definition && definition.scale > 1 ? definition.scale : undefined
         }"
+        :viewBox="`0 0 ${definition?.width} ${definition?.height}`"
         focusable="false">
         <path
             v-for="path in definition?.paths"
@@ -13,10 +14,10 @@
     </svg>
 </template>
 
-<script setup lang="ts">
-import { computed } from 'vue'
-import { iconRegistry } from '@/utils'
-import $style from '@/assets/scss/components/Icon.module.scss'
+<script lang="ts" setup>
+import { computed } from 'vue';
+import { iconRegistry } from '@/utils';
+import $style from '@/assets/scss/components/Icon.module.scss';
 
 const { name, size } = defineProps<Readonly<{
     size?: number | string;

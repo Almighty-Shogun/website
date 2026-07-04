@@ -8,12 +8,12 @@ $-widths: (
 );
 
 .container {
-    --gutter: 30px;
+    --padding: 30px;
 
     margin-left: auto;
     margin-right: auto;
-    padding-left: var(--gutter);
-    padding-right: var(--gutter);
+    padding-left: var(--padding);
+    padding-right: var(--padding);
     width: 100%;
 }
 
@@ -27,6 +27,6 @@ $-widths: (
 
 @include mixin.breakpoint-up(md) {
     .container {
-        --gutter: 0;
+        --padding: 0;
     }
 }
