@@ -1,0 +1,7 @@
+.footer {
+    composes: container from './Container.module.scss';
+
+    margin-block: 40px;
+    text-align: center;
+    color: rgb(var(--muted-color) / 0.66);
+}

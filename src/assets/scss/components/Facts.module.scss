@@ -1,0 +1,30 @@
+.profileFacts {
+    gap: 0.6rem;
+    display: grid;
+    margin: 1rem 0 0;
+}
+
+.profileFact {
+    composes: basePane from '@/assets/scss/base/Pane.module.scss';
+
+    gap: .75rem;
+    display: grid;
+    padding: .72rem;
+    align-items: center;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+
+    span {
+        font-weight: 800;
+        color: rgb(var(--muted-color));
+    }
+
+    strong {
+        text-align: right;
+    }
+}
+
+.profileFactIcon {
+    width: 1.15rem;
+    height: 1.15rem;
+    color: rgb(var(--primary-color));
+}

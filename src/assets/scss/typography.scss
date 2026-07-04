@@ -1,0 +1,17 @@
+body {
+    font-family: var(--font-sans-1), system-ui;
+    font-size: 17px;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-sans-2), system-ui;
+
+    &::after {
+        content: ".";
+        color: rgb(var(--primary-color));
+    }
+}

@@ -1,0 +1,45 @@
+@use '@/assets/scss/mixin';
+
+.favoriteGames {
+    gap: 0.55rem;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.favoriteGameItem {
+    composes: basePane from '@/assets/scss/base/Pane.module.scss';
+
+    font-weight: 700;
+    overflow: hidden;
+    border-radius: 12px;
+    color: rgb(var(--ink-color));
+    transition: transform 260ms var(--ease);
+
+    @include mixin.hover {
+        transform: translateY(-3px);
+        background: rgb(var(--gray-3));
+    }
+}
+
+.favoriteGameLink {
+    width: 100%;
+    gap: 0.5rem;
+    display: flex;
+    min-height: 42px;
+    align-items: center;
+    text-decoration: none;
+    padding: 0.5rem 0.7rem;
+    justify-content: center;
+}
+
+.favoriteGameImage {
+    width: 24px;
+    height: 24px;
+    display: block;
+    flex: 0 0 auto;
+    object-fit: cover;
+
+    &.radius {
+        border-radius: 6px;
+    }
+}

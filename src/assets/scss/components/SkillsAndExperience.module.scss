@@ -1,0 +1,42 @@
+@use '@/assets/scss/mixin';
+
+.skillsGrid {
+    gap: 1rem;
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.skillItem {
+    composes: basePane from '@/assets/scss/base/Pane.module.scss';
+
+    gap: 0.75rem;
+    display: flex;
+    padding: 1rem;
+    font-weight: 700;
+    min-height: 116px;
+    text-align: center;
+    align-items: center;
+    flex-direction: column;
+    justify-content: center;
+    color: rgb(var(--ink-color));
+    box-shadow: var(--shadow-xl);
+    border: 2px solid var(--border);
+
+    span {
+        font-family: var(--font-sans-2), system-ui;
+    }
+}
+
+.skillIcon {
+    width: 36px;
+    height: 36px;
+    display: block;
+    flex: 0 0 auto;
+    color: var(--skill-color);
+}
+
+@include mixin.lg-down {
+    .skillsGrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}

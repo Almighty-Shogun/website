@@ -1,0 +1,27 @@
+@use 'sass:map';
+
+$breakpoints: (
+    xs: 0,
+    sm: 640px,
+    md: 768px,
+    lg: 1024px,
+    xl: 1280px
+);
+
+@mixin breakpoint-up($breakpoint) {
+    @media (min-width: map.get($breakpoints, $breakpoint)) {
+        @content;
+    }
+}
+
+@mixin sm-down {
+    @media (max-width: #{map.get($breakpoints, sm) - 1px}) {
+        @content;
+    }
+}
+
+@mixin lg-down {
+    @media (max-width: #{map.get($breakpoints, lg) - 1px}) {
+        @content;
+    }
+}

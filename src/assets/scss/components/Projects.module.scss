@@ -1,0 +1,116 @@
+@use '@/assets/scss/mixin';
+
+.projectsGrid {
+    gap: .85rem;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    @include mixin.lg-down {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include mixin.sm-down {
+        grid-template-columns: 1fr;
+    }
+}
+
+.projectCard {
+    composes: basePane from '@/assets/scss/base/Pane.module.scss';
+
+    gap: 0.9rem;
+    display: flex;
+    padding: 0.75rem;
+    overflow: hidden;
+    flex-direction: column;
+}
+
+.projectImage {
+    height: auto;
+    max-width: 100%;
+    display: block;
+    object-fit: cover;
+    border-radius: 12px;
+    aspect-ratio: 16 / 9;
+    object-position: center;
+}
+
+.projectBody {
+    gap: 0.45rem;
+    display: grid;
+    padding-inline: 0.25rem;
+
+    h3 {
+        margin: 0;
+        line-height: 1.16;
+        font-size: 1.18rem;
+    }
+
+    p {
+        margin: 0;
+        overflow: hidden;
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        color: var(--muted-text-color);
+    }
+}
+
+.projectLinks {
+    gap: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    margin-top: auto;
+    padding: 0 .25rem .25rem;
+
+    a {
+        gap: .4rem;
+        line-height: 1;
+        font-weight: 800;
+        min-height: 36px;
+        align-items: center;
+        display: inline-flex;
+        text-decoration: none;
+        justify-content: center;
+        color: rgb(var(--primary-color));
+        transition: transform 220ms var(--ease);
+
+        svg {
+            width: 0.9rem;
+            height: 0.9rem;
+            display: block;
+            flex: 0 0 auto;
+        }
+
+        @include mixin.hover {
+            transform: translateY(-3px);
+        }
+
+        &:focus-visible {
+            color: #fff;
+            background: rgb(var(--primary-color));
+        }
+    }
+}
+
+.projectEmptyState {
+    composes: basePane from '@/assets/scss/base/Pane.module.scss';
+
+    padding: 1rem;
+    max-width: 58ch;
+    width: fit-content;
+
+    h3,
+    p {
+        margin: 0;
+    }
+
+    h3 {
+        line-height: 1.15;
+        font-size: 1.18rem;
+    }
+
+    p {
+        margin-top: 0.45rem;
+        color: var(--muted-text-color);
+    }
+}

@@ -1,0 +1,25 @@
+@use '@/assets/scss/mixin';
+
+.pageIntro {
+    max-width: 900px;
+    animation: riseIn 650ms var(--ease) both;
+
+    h1 {
+        margin: 0;
+        font-size: clamp(2rem, 3.65vw, 3rem);
+        line-height: 1;
+        letter-spacing: 0;
+    }
+
+    p {
+        max-width: 70ch;
+        margin: 1.4rem 0 0;
+        color: var(--muted-text-color);
+    }
+}
+
+@include mixin.sm-down {
+    .pageIntro h1 {
+        line-height: 0.96;
+    }
+}

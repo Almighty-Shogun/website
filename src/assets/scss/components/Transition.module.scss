@@ -1,0 +1,10 @@
+.routeEnterActive,
+.routeLeaveActive {
+    transition: opacity 220ms ease, transform 320ms var(--ease);
+}
+
+.routeEnterFrom,
+.routeLeaveTo {
+    opacity: 0;
+    transform: translateY(14px);
+}

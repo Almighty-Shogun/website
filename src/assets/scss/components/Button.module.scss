@@ -1,0 +1,59 @@
+@use '@/assets/scss/mixin';
+
+.button {
+    gap: 0.6rem;
+    cursor: pointer;
+    font-weight: 900;
+    min-height: 52px;
+    align-items: center;
+    border-radius: 12px;
+    display: inline-flex;
+    text-decoration: none;
+    padding: 0.8rem 1.1rem;
+    justify-content: center;
+    box-shadow: var(--shadow-md);
+    border: 1px solid transparent;
+    transition: transform 260ms var(--ease), background 260ms ease;
+
+    @include mixin.hover {
+        transform: translateY(-3px);
+    }
+
+    &:disabled {
+        cursor: wait;
+        opacity: 0.82;
+    }
+}
+
+.buttonPrimary {
+    composes: button;
+
+    color: rgb(var(--white));
+    background: rgb(var(--primary-color) / .8);
+
+    @include mixin.hover {
+        background: rgb(var(--primary-color));
+    }
+}
+
+.buttonSecondary {
+    composes: button;
+
+    color: rgb(var(--gray-8));
+    background: var(--background);
+    border: 1px solid var(--border);
+
+    @include mixin.hover {
+        background: rgb(var(--gray-3));
+    }
+}
+
+.buttonLink {
+    composes: button;
+
+    border: none;
+    box-shadow: none;
+    font-weight: 700;
+    white-space: nowrap;
+    color: rgb(var(--primary-color));
+}

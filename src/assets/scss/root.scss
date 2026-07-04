@@ -1,0 +1,45 @@
+@mixin -font {
+    --font-sans-1: inter-variable, sans-serif;
+    --font-sans-2: proxima-soft, sans-serif;
+    --font-sans-3: pally-variable, sans-serif;
+}
+
+@mixin -color {
+    --primary-color: 90 42 138;
+    --ink-color: 18 12 29;
+    --muted-color: 118 109 130;
+
+    --white: 255 255 255;
+
+    --gray-2: 248 250 252;
+    --gray-3: 238 242 246;
+    --gray-7: 105 117 134;
+    --gray-8: 75 85 101;
+    --gray-9: 54 65 82;
+
+    --teal-color: 14 159 154;
+}
+
+@mixin -shadow {
+    --shadow-sm: 0 1px 3px rgb(var(--gray-9) / .05), 0 1px 2px -1px rgb(var(--gray-9) / .05);
+    --shadow-md: 0 4px 6px -1px rgb(var(--gray-9) / .05), 0 2px 4px -2px rgb(var(--gray-9) / .05);
+    --shadow-xl: 0 20px 25px -5px rgb(var(--gray-9) / .05), 0 8px 10px -6px rgb(var(--gray-9) / .05);
+}
+
+@mixin -animation {
+    --ease: cubic-bezier(0.16, 1, 0.3, 1);
+    --swift-out: cubic-bezier(0.55, 0, 0.1, 1);
+}
+
+:root {
+    @include -font;
+    @include -color;
+    @include -shadow;
+    @include -animation;
+
+    --radius: 16px;
+
+    --background: rgb(var(--gray-2));
+    --border: rgb(var(--gray-7) / .1);
+    --muted-text-color: color-mix(in srgb, rgb(var(--muted-color)), #000 7%);
+}

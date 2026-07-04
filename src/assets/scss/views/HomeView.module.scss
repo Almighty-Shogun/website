@@ -1,0 +1,114 @@
+@use '@/assets/scss/mixin';
+
+.homeHero {
+    min-height: min(460px, calc(100vh - 108px));
+    display: grid;
+    grid-template-columns: minmax(300px, 350px) minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(1.1rem, 3vw, 2.4rem);
+    padding-block: clamp(1rem, 2.8vw, 2.4rem);
+}
+
+.homeIdentity {
+    width: 350px;
+    max-width: 100%;
+    animation: riseIn 760ms 120ms var(--ease) both;
+}
+
+.homePortrait {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 22px;
+    overflow: hidden;
+
+    img {
+        width: 100%;
+        height: 100%;
+        display: block;
+        object-fit: contain;
+        filter: saturate(1.08) contrast(1.02);
+    }
+}
+
+.homeContent {
+    text-align: left;
+    animation: riseIn 700ms var(--ease) both;
+
+    h1 {
+        max-width: 10ch;
+        margin: 0;
+        font-size: clamp(2.75rem, 5.6vw, 4.45rem);
+        line-height: 0.92;
+        letter-spacing: 0;
+
+        span {
+            color: rgb(var(--primary-color));
+        }
+    }
+
+    > p {
+        max-width: 64ch;
+        margin: 1.05rem 0 0;
+        color: var(--muted-text-color);
+    }
+}
+
+.homeActions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.85rem;
+    margin-top: 1.35rem;
+}
+
+@include mixin.lg-down {
+    .homeHero {
+        min-height: auto;
+        grid-template-columns: 1fr;
+        align-items: start;
+        justify-items: start;
+    }
+
+    .homeContent h1 {
+        max-width: 9ch;
+    }
+
+    .homeIdentity {
+        width: min(350px, 100%);
+    }
+}
+
+@include mixin.sm-down {
+    .homeHero {
+        justify-items: center;
+        padding-block: 1rem;
+        text-align: center;
+    }
+
+    .homeIdentity {
+        width: min(280px, 100%);
+    }
+
+    .homeContent {
+        display: grid;
+        justify-items: center;
+        text-align: center;
+    }
+
+    .homeContent > p {
+        max-width: 36ch;
+    }
+
+    .homeContent h1 {
+        max-width: none;
+        font-size: clamp(2.15rem, 11vw, 3rem);
+        line-height: 0.96;
+        white-space: nowrap;
+    }
+
+    .homeActions {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.55rem;
+    }
+}

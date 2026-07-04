@@ -1,0 +1,172 @@
+@use '@/assets/scss/mixin';
+
+.navigation {
+    top: 0;
+    z-index: 5;
+    display: grid;
+    position: sticky;
+    min-height: 110px;
+    align-items: center;
+    border-bottom: 1px solid transparent;
+    transition: background 220ms var(--swift-out), box-shadow 220ms var(--swift-out);
+}
+
+.navigationScrolled {
+    background: rgb(var(--white));
+    box-shadow: var(--shadow-sm);
+    border-bottom-color: var(--border);
+}
+
+.navigationContent {
+    composes: container from './Container.module.scss';
+
+    gap: 1.25rem;
+    display: flex;
+    min-height: 92px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.navigationBrand {
+    gap: .8rem;
+    min-width: 0;
+    font-weight: 900;
+    align-items: center;
+    display: inline-flex;
+    text-decoration: none;
+    color: rgb(var(--ink-color));
+
+    @include mixin.hover {
+        .navigationLogo {
+            transform: rotate(-18deg) scale(1.1);
+        }
+    }
+}
+
+.navigationLogo {
+    width: 64px;
+    height: 64px;
+    object-fit: contain;
+    border-radius: 14px;
+    transform-origin: center;
+    transform: rotate(-18deg);
+    transition: transform 420ms var(--ease);
+}
+
+.navigationScrolled .navigationLogo {
+    transform: rotate(0) scale(.875);
+}
+
+.navigationBrand:focus-visible .navigationLogo {
+    transform: rotate(-18deg) scale(1.1);
+}
+
+.navigationBrandText {
+    gap: 0.28rem;
+    line-height: 1;
+    font-weight: 700;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: baseline;
+    font-size: clamp(2.05rem, 2.6vw, 2.4rem);
+    font-family: var(--font-sans-3), system-ui;
+
+    span:last-child {
+        color: rgb(var(--primary-color));
+    }
+}
+
+.navigationNav {
+    gap: .6rem;
+    display: grid;
+    align-items: center;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.navigationLink {
+    gap: .48rem;
+    line-height: 1;
+    font-size: 18px;
+    min-height: 40px;
+    font-weight: 800;
+    position: relative;
+    align-items: center;
+    display: inline-grid;
+    text-decoration: none;
+    grid-auto-flow: column;
+    justify-content: center;
+    padding: .48rem .2rem;
+    font-family: var(--font-sans-2), system-ui;
+    transition: color 220ms ease, transform 220ms var(--ease);
+    color: color-mix(in srgb, rgb(var(--muted-color)), #000 8%);
+
+    &::after {
+        content: "";
+        left: 50%;
+        height: 0;
+        opacity: 0;
+        width: 2.35rem;
+        bottom: -.6rem;
+        position: absolute;
+        transform-origin: center;
+        transform: translateX(-50%);
+        transition: opacity 180ms ease;
+        border-bottom: 5px dotted rgb(var(--primary-color));
+    }
+
+    svg {
+        width: 1rem;
+        height: 1rem;
+        display: block;
+    }
+
+    @include mixin.hover {
+        transform: translateY(-1px);
+        color: color-mix(in srgb, rgb(var(--primary-color)), transparent 28%);
+
+        &::after {
+            opacity: .48;
+        }
+    }
+
+    &:focus-visible {
+        color: color-mix(in srgb, rgb(var(--primary-color)), transparent 28%);
+    }
+
+    &:focus-visible::after {
+        opacity: .48;
+    }
+
+    &.routerLinkActive {
+        color: rgb(var(--primary-color));
+    }
+
+    &.routerLinkActive::after {
+        opacity: 1;
+    }
+}
+
+@include mixin.lg-down {
+    .navigationContent {
+        min-height: auto;
+        align-items: stretch;
+        padding-block: 1.5rem;
+        flex-direction: column;
+    }
+}
+
+@include mixin.sm-down {
+    .navigationBrandText {
+        margin-left: auto;
+    }
+
+    .navigationLink {
+        gap: 0.35rem;
+        padding-inline: .45rem;
+
+        &::after {
+            width: 1.95rem;
+            bottom: -.48rem;
+        }
+    }
+}

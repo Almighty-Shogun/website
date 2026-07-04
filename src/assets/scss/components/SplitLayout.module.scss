@@ -1,0 +1,17 @@
+@use '@/assets/scss/mixin';
+
+.splitLayout {
+    margin-top: clamp(1.25rem, 2.6vw, 2.25rem);
+
+    display: grid;
+    align-items: start;
+    gap: clamp(1.75rem, 4vw, 3.25rem);
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
+}
+
+@include mixin.lg-down {
+    .splitLayout {
+        gap: 2rem;
+        grid-template-columns: 1fr;
+    }
+}
