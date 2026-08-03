@@ -1,6 +1,6 @@
 <template>
     <div :class="$style.homeHero">
-        <div :class="$style.homeIdentity" aria-label="Developer profile summary">
+        <div :class="$style.homeIdentity">
             <div :class="$style.homePortrait">
                 <img :src="profile.avatar" alt="Almighty Shogun GitHub profile picture"/>
             </div>
@@ -8,10 +8,10 @@
 
         <div :class="$style.homeContent">
             <h1>
-                <span>Hi</span>, I’m {{ profile.shortName }}
+                Hi, I’m <span>{{ profile.shortName }}</span>
             </h1>
 
-            <p v-html="profile.summary"/>
+            <p>{{ profile.summary }}</p>
 
             <div :class="$style.homeActions">
                 <Button to="/work">

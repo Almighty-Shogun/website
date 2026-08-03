@@ -1,31 +1,33 @@
 @use '@/assets/scss/mixin';
 
 .homeHero {
-    min-height: min(460px, calc(100vh - 108px));
+    min-height: min(540px, calc(100vh - 150px));
     display: grid;
-    grid-template-columns: minmax(300px, 350px) minmax(0, 1fr);
+    grid-template-columns: minmax(240px, 320px) minmax(0, 1fr);
     align-items: center;
-    gap: clamp(1.1rem, 3vw, 2.4rem);
-    padding-block: clamp(1rem, 2.8vw, 2.4rem);
+    gap: clamp(1.75rem, 4.5vw, 3.75rem);
+    padding-block: clamp(1.5rem, 4.5vw, 3.5rem);
 }
 
 .homeIdentity {
-    width: 350px;
-    max-width: 100%;
+    width: 100%;
     animation: riseIn 760ms 120ms var(--ease) both;
 }
 
 .homePortrait {
     width: 100%;
     aspect-ratio: 1;
-    border-radius: 22px;
     overflow: hidden;
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    background: var(--background);
+    box-shadow: var(--shadow-xl);
 
     img {
         width: 100%;
         height: 100%;
         display: block;
-        object-fit: contain;
+        object-fit: cover;
         filter: saturate(1.08) contrast(1.02);
     }
 }
@@ -35,11 +37,11 @@
     animation: riseIn 700ms var(--ease) both;
 
     h1 {
-        max-width: 10ch;
+        max-width: 13ch;
         margin: 0;
-        font-size: clamp(2.75rem, 5.6vw, 4.45rem);
-        line-height: 0.92;
-        letter-spacing: 0;
+        font-size: clamp(2.6rem, 5.4vw, 4.35rem);
+        line-height: 1.02;
+        letter-spacing: -0.015em;
 
         span {
             color: rgb(var(--primary-color));
@@ -47,8 +49,8 @@
     }
 
     > p {
-        max-width: 64ch;
-        margin: 1.05rem 0 0;
+        max-width: 56ch;
+        margin: 1.35rem 0 0;
         color: var(--muted-text-color);
     }
 }
@@ -57,7 +59,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 0.85rem;
-    margin-top: 1.35rem;
+    margin-top: 1.75rem;
 }
 
 @include mixin.lg-down {
@@ -66,26 +68,23 @@
         grid-template-columns: 1fr;
         align-items: start;
         justify-items: start;
-    }
-
-    .homeContent h1 {
-        max-width: 9ch;
+        gap: 2rem;
     }
 
     .homeIdentity {
-        width: min(350px, 100%);
+        width: min(300px, 100%);
     }
 }
 
 @include mixin.sm-down {
     .homeHero {
         justify-items: center;
-        padding-block: 1rem;
+        padding-block: 1.25rem;
         text-align: center;
     }
 
     .homeIdentity {
-        width: min(280px, 100%);
+        width: min(240px, 100%);
     }
 
     .homeContent {
@@ -95,20 +94,21 @@
     }
 
     .homeContent > p {
-        max-width: 36ch;
+        max-width: 42ch;
     }
 
+    // No `nowrap` here: the heading has to be free to break, or it overflows
+    // the viewport on narrow phones.
     .homeContent h1 {
         max-width: none;
-        font-size: clamp(2.15rem, 11vw, 3rem);
-        line-height: 0.96;
-        white-space: nowrap;
+        font-size: clamp(2.1rem, 9.5vw, 2.9rem);
+        line-height: 1.04;
     }
 
     .homeActions {
         width: 100%;
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.55rem;
+        gap: 0.6rem;
     }
 }
