@@ -76,11 +76,62 @@
     }
 }
 
+// Hamburger. Hidden on desktop, where the links sit inline.
+.navigationToggle {
+    display: none;
+    padding: 0;
+    width: 46px;
+    height: 46px;
+    flex: 0 0 auto;
+    cursor: pointer;
+    place-items: center;
+    border-radius: 13px;
+    color: rgb(var(--gray-8));
+    background: var(--background);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+    transition: color 200ms ease, background 200ms ease;
+
+    @include mixin.hover {
+        color: rgb(var(--primary-color));
+        background: rgb(var(--gray-3));
+    }
+}
+
+// Both glyphs share one grid cell so they can cross-fade in place.
+.navigationToggleIcon {
+    grid-area: 1 / 1;
+    transition: opacity 200ms var(--swift-out), transform 320ms var(--ease);
+}
+
+.navigationToggleIconHidden {
+    opacity: 0;
+    transform: rotate(-90deg) scale(.6);
+}
+
 .navigationNav {
     gap: .6rem;
     display: grid;
     align-items: center;
     grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+// Collapsible row underneath the bar. Only ever rendered below `lg`.
+.navigationPanel {
+    display: none;
+}
+
+.navigationPanelClip {
+    min-height: 0;
+    overflow: hidden;
+}
+
+.navigationPanelList {
+    composes: container from './Container.module.scss';
+
+    gap: .25rem;
+    display: grid;
+    padding-bottom: .85rem;
 }
 
 .navigationLink {
@@ -147,26 +198,93 @@
 }
 
 @include mixin.lg-down {
-    .navigationContent {
+    // One compact row instead of the stacked brand-over-links layout, which is
+    // what made the bar so tall on tablets and phones.
+    .navigation {
         min-height: auto;
-        align-items: stretch;
-        padding-block: 1.5rem;
-        flex-direction: column;
     }
-}
 
-@include mixin.sm-down {
-    .navigationBrandText {
-        margin-left: auto;
+    .navigationContent {
+        min-height: 78px;
+        padding-block: .6rem;
+    }
+
+    .navigationLogo {
+        width: 46px;
+        height: 46px;
+        border-radius: 11px;
+    }
+
+    .navigationNav {
+        display: none;
+    }
+
+    .navigationToggle {
+        display: inline-grid;
+    }
+
+    // In flow rather than floating, so the bar's own background extends across
+    // the whole row behind it and the two read as one surface.
+    .navigationPanel {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 340ms var(--swift-out);
+    }
+
+    .navigationPanelList {
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-6px);
+        transition:
+            opacity 200ms var(--swift-out),
+            transform 300ms var(--ease),
+            visibility 0s linear 340ms;
     }
 
     .navigationLink {
-        gap: 0.35rem;
-        padding-inline: .45rem;
+        gap: .8rem;
+        min-height: 48px;
+        border-radius: 12px;
+        justify-content: start;
+        grid-auto-columns: max-content;
+        padding: .75rem 1rem;
+        transition: color 200ms ease, background 200ms ease;
 
+        // The dotted marker belongs under the inline desktop links; in a
+        // stacked list the active row is tinted instead.
         &::after {
-            width: 1.95rem;
-            bottom: -.48rem;
+            display: none;
+        }
+
+        @include mixin.hover {
+            transform: none;
+            background: rgb(var(--gray-3));
+        }
+
+        &.routerLinkActive {
+            background: rgb(var(--primary-color) / .08);
+        }
+    }
+
+    // An open menu carries the same surface as the scrolled bar, so the links
+    // always sit on white rather than over the page.
+    .navigationOpen {
+        background: rgb(var(--white));
+        box-shadow: var(--shadow-sm);
+        border-bottom-color: var(--border);
+
+        .navigationPanel {
+            grid-template-rows: 1fr;
+        }
+
+        .navigationPanelList {
+            opacity: 1;
+            visibility: visible;
+            transform: none;
+            transition:
+                opacity 240ms var(--swift-out) 40ms,
+                transform 340ms var(--ease) 40ms,
+                visibility 0s;
         }
     }
 }

@@ -1,5 +1,6 @@
 export {
     faArrowRight,
+    faBars,
     faBriefcase,
     faBook,
     faCakeCandles,
@@ -11,7 +12,8 @@ export {
     faMug,
     faPizzaSlice,
     faDatabase,
-    faUser
+    faUser,
+    faXmark
 } from '@fortawesome/pro-regular-svg-icons';
 
 export {
